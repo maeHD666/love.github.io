@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Eine wichtige Frage ❤️</title>
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:"Segoe UI", Arial;
+    background: linear-gradient(135deg,#ffc1d6,#ffe8f2);
+    overflow:hidden;
+}
+.card{
+    background:white;
+    padding:40px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,0.2);
+    width:420px;
+    position:relative;
+}
+.cat{
+    width:220px;
+    border-radius:15px;
+    margin-bottom:20px;
+}
+h1{
+    margin-bottom:20px;
+}
+#buttons{
+    position:relative;
+    height:80px;
+}
+button{
+    border:none;
+    padding:14px 28px;
+    font-size:18px;
+    border-radius:12px;
+    cursor:pointer;
+    margin:10px;
+    transition:transform 0.1s;
+}
+button:hover{
+    transform:scale(1.08);
+}
+#yes{
+    background:#ff4f8b;
+    color:white;
+    position:relative;
+    z-index:1;
+}
+#no{
+    background:#999;
+    color:white;
+    position:absolute;
+    z-index:2;
+}
+.heart{
+    position:fixed;
+    font-size:28px;
+    animation:float 3s linear forwards;
+    pointer-events:none;
+}
+@keyframes float{
+    from{transform:translateY(0); opacity:1;}
+    to{transform:translateY(-700px); opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+<img id="cat" class="cat" src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif">
+<h1 id="question">Hast du mich lieb? 🥺❤️</h1>
+<div id="buttons">
+<button id="yes">Ja ❤️</button>
+<button id="no">Nein</button>
+</div>
+</div>
+
+<script>
+const noButton = document.getElementById("no");
+const yesButton = document.getElementById("yes");
+const question = document.getElementById("question");
+const cat = document.getElementById("cat");
+const buttons = document.getElementById("buttons");
+
+let heartsRunning = false;
+
+buttons.addEventListener("mousemove", e => {
+    const container = buttons.getBoundingClientRect();
+    const btnWidth = noButton.offsetWidth;
+    const btnHeight = noButton.offsetHeight;
+
+    const yesRect = yesButton.getBoundingClientRect();
+
+    const mouseX = e.clientX - container.left;
+    const mouseY = e.clientY - container.top;
+
+    // Berechne neue Position
+    let newX, newY;
+    do {
+        newX = Math.random() * (container.width - btnWidth);
+        newY = Math.random() * (container.height - btnHeight);
+    } while(
+        newX + btnWidth > yesButton.offsetLeft && newX < yesButton.offsetLeft + yesButton.offsetWidth &&
+        newY + btnHeight > yesButton.offsetTop && newY < yesButton.offsetTop + yesButton.offsetHeight
+    );
+
+    // Wenn Maus zu nahe am Nein-Button → spring
+    if(Math.abs(mouseX - noButton.offsetLeft) < btnWidth*1.5 &&
+       Math.abs(mouseY - noButton.offsetTop) < btnHeight*1.5){
+        noButton.style.left = newX + "px";
+        noButton.style.top = newY + "px";
+    }
+});
+
+yesButton.addEventListener("click", () => {
+    question.innerText = "Ich dich auch ❤️";
+    buttons.style.display = "none";
+    cat.src = "https://media.giphy.com/media/v6aOjy0Qo1fIA/giphy.gif";
+
+    if(!heartsRunning){
+        heartsRunning = true;
+        setInterval(() => {
+            for(let i=0;i<6;i++){
+                const heart = document.createElement("div");
+                heart.className="heart";
+                heart.innerHTML="❤️";
+                heart.style.left = Math.random()*window.innerWidth+"px";
+                heart.style.top = window.innerHeight+"px";
+                document.body.appendChild(heart);
+                setTimeout(()=>heart.remove(),8000);
+            }
+        },50);
+    }
+});
+</script>
+
+</body>
+</html>
